@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- הכותרת והתיאור לשיתוף מתמלאים מ־data/site.js בבניית חבילת ההפצה (tools/issue-check.ps1) -->
+  <title>מבט רחב</title>
+  <meta name="description" content="מבט רחב – העלון של איגוד מנהלי ומנהלות אגפי החינוך ברשויות המקומיות">
+  <meta property="og:title" content="מבט רחב">
+  <meta property="og:description" content="מבט רחב – העלון של איגוד מנהלי ומנהלות אגפי החינוך ברשויות המקומיות">
+  <meta property="og:locale" content="he_IL">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;800&family=Open+Sans:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/analytics.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">דילוג לתוכן</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#top">מבט רחב <small id="issue-meta"></small></a>
+      <button id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="תפריט">☰</button>
+      <nav id="nav" aria-label="ניווט ראשי"></nav>
+    </div>
+  </header>
+
+  <div class="hero" id="top">
+    <div class="wrap">
+      <p class="meta">איגוד מנהלי ומנהלות אגפי החינוך ברשויות המקומיות</p>
+      <p class="view-tip" id="view-tip" hidden></p>
+      <h1 id="hero-title"></h1>
+      <p class="sub" id="hero-sub"></p>
+      <p class="lead"><strong>השאלה המובילה</strong><span id="lead-q"></span></p>
+      <figure class="cover" id="cover" hidden></figure>
+    </div>
+  </div>
+  <div class="wrap"><div id="draft-box" class="draft-box" role="note" hidden></div></div>
+
+  <main id="main" class="wrap">
+    <div id="gates"></div>
+    <section id="closing" class="closing" aria-labelledby="h-closing" hidden>
+      <h2 id="h-closing"></h2>
+      <div id="closing-box"></div>
+    </section>
+    <section id="feedback" aria-labelledby="h-fb" hidden>
+      <h2 id="h-fb"></h2>
+      <div id="feedback-box"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap cols">
+      <div><strong>מבט רחב</strong><br>העלון של איגוד מנהלי ומנהלות אגפי החינוך ברשויות המקומיות.<br>עריכה והפקה: גלעד גולדמן.</div>
+      <div><strong>שקיפות</strong><br>חלקים מהגיליון נערכו בסיוע בינה מלאכותית, על בסיס מקורות ותיעוד, ונבדקו בידי המערכת.</div>
+      <div><a id="archive-link" target="_blank" rel="noopener">כל הגיליונות</a><br><a id="org-link" target="_blank" rel="noopener">אתר האיגוד</a><br><a href="privacy.html">פרטיות</a> · <a href="accessibility.html">נגישות</a></div>
+    </div>
+  </footer>
+
+  <script src="data/site.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
