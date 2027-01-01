@@ -16,7 +16,7 @@
 
   /* חזרה לשער ולדף הבית */
   var crumbs = '<nav class="crumbs" aria-label="מיקום בגיליון"><a href="index.html">דף הבית</a> <span aria-hidden="true">›</span> ' +
-    '<a href="index.html#' + esc(ctx.gate.id) + '">שער ' + ctx.gateNo + ": " + esc(ctx.gate.title) + "</a></nav>";
+    '<a href="index.html#' + esc(ctx.gate.id) + '">' + (ctx.update ? "" : "שער " + ctx.gateNo + ": ") + esc(ctx.gate.title) + "</a></nav>";
 
   function head(M0) {
     return '<header class="article-head">' + crumbs +
@@ -92,7 +92,7 @@
       var list = [];
       S.gates.forEach(function (g) { g.articles.forEach(function (a) { if (draft || (st[a.slug] === "approved" && !a.dummy)) list.push(a); }); });
       var i = -1; list.forEach(function (a, k) { if (a.slug === slug) i = k; });
-      var prev = i > 0 ? list[i - 1] : null, next = i >= 0 ? list[i + 1] : null;
+      var prev = i > 0 ? list[i - 1] : null, next = i >= 0 ? list[i + 1] : (ctx.update ? list[0] : null);   /* מהעדכון האקטואלי: אל הכתבה הראשונה */
       function item(a, cls, dir) { return '<a class="' + cls + '" href="article.html?a=' + esc(a.slug) + '"><span class="nav-dir">' + dir + '</span><span class="nav-title">' + esc(a.title) + "</span></a>"; }
       nav.innerHTML = (prev ? item(prev, "nav-prev", "→ הקודם") : "<span></span>") +
         (next ? item(next, "nav-next", "הבא ←") : '<a class="nav-next" href="index.html"><span class="nav-dir">סיום ←</span><span class="nav-title">לכל כתבות הגיליון</span></a>');

@@ -1,5 +1,8 @@
 
 window.SOURCES = {
+  "education-ministry-update-2027-01-01": [
+    { name: "הודעת משרד החינוך, 1.1.2027 – הנוסח שנמסר למערכת", url: "", note: "המקור הרשמי טרם אותר ואומת.", type: "פרסום", status: "טעון אימות" },
+  ],
   "editor-note": [
     { name: "הכנסת – קווי יסוד והסכמים קואליציוניים (ארכיון רשמי מתעדכן)", url: "https://main.knesset.gov.il/mk/government/pages/coalitionagreements.aspx?isExternal=true", note: "", type: "מסמך מדיניות", status: "פורסם" },
     { name: "OECD – מי מקבל החלטות במערכות החינוך? Education at a Glance 2018, מדד D6 (נתוני 2017)", url: "https://www.oecd.org/en/publications/education-at-a-glance-2018_eag-2018-en/full-report/component-38.html", note: "", type: "מחקר", status: "פורסם" },

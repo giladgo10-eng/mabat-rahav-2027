@@ -30,21 +30,23 @@ window.MABAT = (function () {
   /* קורא את מצב האישור של כל הכרטיסים. מחזיר Promise למפה slug -> מצב */
   function states() {
     var out = {}, jobs = [];
-    S.gates.forEach(function (g) {
-      g.articles.forEach(function (a) {
-        out[a.slug] = "missing";
-        if (!a.exists) return;
-        jobs.push(load(a.slug).then(function (A) { out[a.slug] = stateOf(A.meta); }).catch(function () {}));
-      });
-    });
+    function one(a) {
+      out[a.slug] = "missing";
+      if (!a.exists) return;
+      jobs.push(load(a.slug).then(function (A) { out[a.slug] = stateOf(A.meta); }).catch(function () {}));
+    }
+    (S.updates || []).forEach(one);
+    S.gates.forEach(function (g) { g.articles.forEach(one); });
     return Promise.all(jobs).then(function () { return out; });
   }
 
+  /* עדכון אקטואלי (S.updates) אינו שייך לשער: מוחזר עם update: true ו"שער" מדומה שמפנה לראש דף הבית */
   function find(slug) {
     var res = null;
     S.gates.forEach(function (g, i) {
       g.articles.forEach(function (a) { if (a.slug === slug) res = { gate: g, gateNo: i + 1, article: a }; });
     });
+    (S.updates || []).forEach(function (a) { if (a.slug === slug) res = { gate: { id: "update", title: a.label || "עדכון אקטואלי" }, gateNo: 0, article: a, update: true }; });
     return res;
   }
 

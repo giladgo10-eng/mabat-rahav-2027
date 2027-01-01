@@ -77,15 +77,33 @@
         }).join("") + "</div></section>";
     }).join("") || '<p class="note">הגיליון בהכנה.</p>';
 
+    /* עדכון אקטואלי: מעל השער הראשון. לקוראים רק כשהכתבה מאושרת; באנר רק עם טקסט חלופי וקרדיט (בבדיקה: סימון חסר) */
+    var ups = (S.updates || []).filter(function (u) { return draft || (st[u.slug] === "approved" && !u.dummy); });
+    if (ups.length) {
+      $("#update").innerHTML = ups.map(function (u) {
+        var B = BADGE[st[u.slug]], img = u.image && u.alt && (draft || u.credit);
+        return '<article class="update-card">' +
+          (img ? '<figure class="update-banner"><img src="assets/img/' + esc(u.image.replace(/[^\w.-]/g, "")) + '" alt="' + esc(u.alt) + '">' +
+            (u.credit || draft ? '<figcaption class="photo-credit">' + esc(u.credit || "קרדיט חסר – לא יוצג לקוראים") + "</figcaption>" : "") + "</figure>" : "") +
+          '<div class="update-body"><p class="update-tags"><span class="update-label">' + esc(u.label || "עדכון אקטואלי") + "</span>" +
+          (u.date ? '<span class="update-date">' + esc(u.date) + "</span>" : "") +
+          (draft ? '<span class="status ' + B[0] + '">' + B[1] + "</span>" : "") + "</p>" +
+          "<h2>" + esc(u.title) + "</h2>" + (u.summary ? '<p class="update-summary">' + esc(u.summary) + "</p>" : "") +
+          '<p><a class="btn" href="article.html?a=' + esc(u.slug) + '" data-track="article_click" data-p-article="' + esc(u.slug) + '" data-p-part="update" data-p-position="1">לכתבה המלאה <span aria-hidden="true">←</span></a></p></div></article>';
+      }).join("");
+      $("#update").hidden = false;
+    }
+
     /* התפריט נגזר מאותם שערים בדיוק */
-    nav.innerHTML = gates.map(function (x) { return '<a href="#' + esc(x.g.id) + '">' + esc(x.g.nav || x.g.title) + "</a>"; }).join("") +
+    nav.innerHTML = (ups.length ? '<a href="#update">' + esc(ups[0].label || "עדכון אקטואלי") + "</a>" : "") + gates.map(function (x) { return '<a href="#' + esc(x.g.id) + '">' + esc(x.g.nav || x.g.title) + "</a>"; }).join("") +
       (CL ? '<a href="#closing">לסיום</a>' : "") + (fb ? '<a href="#feedback">משוב</a>' : "");
 
     if (draft) {
       var n = { missing: 0, draft: 0, pending: 0, approved: 0 }, all = 0, dummy = 0;
       S.gates.forEach(function (g) { g.articles.forEach(function (a) { all++; n[st[a.slug]]++; if (a.dummy) dummy++; }); });
       $("#draft-box").innerHTML = "<strong>גרסת בדיקה פרטית – לא לפרסום.</strong> " + S.gates.length + " שערים, " + all + " כרטיסים, מהם " + dummy + " כרטיסי דמה. " +
-        "טרם נמסרו: " + n.missing + " · טיוטה: " + n.draft + " · ממתינים לאישור: " + n.pending + " · מאושרים: " + n.approved + ". הכותרות הן הצעת עבודה.";
+        "טרם נמסרו: " + n.missing + " · טיוטה: " + n.draft + " · ממתינים לאישור: " + n.pending + " · מאושרים: " + n.approved + ". הכותרות הן הצעת עבודה." +
+        ((S.updates || []).length ? " בנוסף: עדכון אקטואלי בראש הגיליון (" + (S.updates || []).map(function (u) { return BADGE[st[u.slug]][1]; }).join(", ") + ")." : "");
       $("#draft-box").hidden = false;
     }
 
